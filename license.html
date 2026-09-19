@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Activate GiftGavel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=40" />
+</head>
+<body class="dashboard-body access-body license-body">
+  <canvas class="network-canvas access-network" data-theme="dashboard"></canvas>
+  <main class="license-shell">
+    <section class="license-card panel">
+      <div class="auth-brand-mark"><img src="/giftgavel-hammer.png" alt="GiftGavel" /></div>
+      <div class="access-kicker">GIFTGAVEL LICENSE</div>
+      <h1 class="license-title">ACTIVATE ACCESS</h1>
+      <p class="license-copy">Redeem a license key or purchase access for this account.</p>
+
+      <div class="license-account-row">
+        <span>ACCOUNT</span>
+        <strong id="licenseAccount">LOADING…</strong>
+      </div>
+
+      <form id="licenseRedeemForm" class="license-redeem-form" autocomplete="off">
+        <label for="licenseKey">LICENSE KEY</label>
+        <div class="license-key-wrap">
+          <input id="licenseKey" name="licenseKey" placeholder="GG-XXXXX-XXXXX-XXXXX-XXXXX" spellcheck="false" autocomplete="off" required />
+          <button class="btn primary" id="redeemLicenseBtn" type="submit">ACTIVATE</button>
+        </div>
+      </form>
+
+      <div id="licenseMessage" class="license-message hidden" aria-live="polite"></div>
+
+      <div class="license-divider"><span>OR</span></div>
+
+      <button class="btn secondary license-buy-btn" id="buyLicenseBtn" type="button">BUY GIFTGAVEL</button>
+      <div class="license-price-line" id="licensePriceLine">Secure checkout through Stripe.</div>
+
+      <div class="license-footer-actions">
+        <a href="/profile">ACCOUNT</a>
+        <a href="/lock">SIGN OUT</a>
+      </div>
+    </section>
+  </main>
+  <script src="/particles.js?v=39"></script>
+  <script src="/license.js?v=40"></script>
+</body>
+</html>

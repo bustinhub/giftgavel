@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GiftGavel Auction Overlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=40" />
+</head>
+<body class="overlay-body v40-auction-overlay">
+  <main class="overlay-stage">
+    <div class="overlay-board-wrap overlay-v17-wrap overlay-v40-wrap">
+      <div class="overlay-top-row overlay-v40-status-stack">
+        <div id="vouchesTag" class="overlay-chip overlay-chip-min overlay-chip-vouches hidden"><strong>0 VOUCHES</strong></div>
+        <div id="minimumTag" class="overlay-chip overlay-chip-min"><strong>NO MINIMUM</strong></div>
+        <div class="overlay-chip overlay-chip-snipe">
+          <span class="overlay-chip-label">SNIPE DELAY</span>
+          <strong id="snipeTag">25S</strong>
+        </div>
+      </div>
+
+      <section id="auctionBoard" class="auction-board auction-board-v17 auction-board-v40">
+        <div class="overlay-timer-wrap">
+          <div id="phaseBanner" class="phase-banner hidden">SNIPE DELAY</div>
+          <div id="timer" class="auction-timer">1:00</div>
+          <div id="phaseSubtext" class="phase-subtext">Ready for gifts</div>
+        </div>
+
+        <div id="winnerBanner" class="winner-banner winner-banner-v17">Waiting for the first gift…</div>
+        <div id="participants" class="leaderboard leaderboard-v17"></div>
+
+        <footer class="board-footer board-footer-v17">
+          <span class="participants-label">Total participants:</span>
+          <strong id="participantCount">0</strong>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/overlay.js?v=40"></script>
+</body>
+</html>

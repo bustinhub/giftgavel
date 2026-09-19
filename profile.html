@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GiftGavel Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=40" />
+</head>
+<body class="dashboard-body access-body profile-body">
+  <canvas class="network-canvas access-network" data-theme="dashboard"></canvas>
+  <main class="profile-shell">
+    <section class="profile-card panel">
+      <div class="profile-head">
+        <a class="profile-brand" href="/dashboard"><img src="/giftgavel-hammer.png" alt="GiftGavel" /></a>
+        <div>
+          <div class="access-kicker">ACCOUNT</div>
+          <h1 id="profileUsername">GIFTGAVEL</h1>
+        </div>
+      </div>
+
+      <div class="profile-status-card">
+        <div>
+          <span>LICENSE</span>
+          <strong id="profileLicenseStatus">CHECKING…</strong>
+        </div>
+        <div>
+          <span>PLAN</span>
+          <strong id="profileLicensePlan">—</strong>
+        </div>
+        <div>
+          <span>KEY</span>
+          <strong id="profileLicenseKey">—</strong>
+        </div>
+      </div>
+
+      <form id="profileEmailForm" class="profile-form">
+        <label>EMAIL</label>
+        <div class="profile-inline-form">
+          <input id="profileEmail" type="email" placeholder="you@example.com" autocomplete="email" />
+          <button class="btn secondary" type="submit">SAVE</button>
+        </div>
+      </form>
+
+      <form id="profilePasswordForm" class="profile-form">
+        <label>CHANGE PASSWORD</label>
+        <input id="profileCurrentPassword" type="password" maxlength="128" placeholder="Current password" autocomplete="current-password" required />
+        <div class="profile-inline-form">
+          <input id="profileNewPassword" type="password" minlength="8" maxlength="128" placeholder="New password" autocomplete="new-password" required />
+          <button class="btn secondary" type="submit">UPDATE</button>
+        </div>
+      </form>
+
+      <section class="profile-security-card">
+        <div class="profile-security-copy">
+          <span>OVERLAY SECURITY</span>
+          <strong>ROTATE LIVE STUDIO LINKS</strong>
+          <p>If an Auction or Roulette overlay URL is ever shared, rotate it here. Your old browser-source links stop working immediately.</p>
+        </div>
+        <form id="profileOverlayRotateForm" class="profile-overlay-rotate-form">
+          <input id="profileOverlayPassword" type="password" maxlength="128" placeholder="Current password" autocomplete="current-password" required />
+          <button class="btn secondary" type="submit">ROTATE LINKS</button>
+        </form>
+      </section>
+
+      <div id="profileMessage" class="license-message hidden"></div>
+
+      <div class="profile-actions">
+        <a class="btn primary" id="profileDashboardBtn" href="/dashboard">OPEN DASHBOARD</a>
+        <a class="btn secondary" href="/license?manage=1">LICENSE</a>
+        <a class="btn secondary" href="/api/account-export">EXPORT DATA</a>
+        <a class="btn secondary" href="/lock">SIGN OUT</a>
+      </div>
+    </section>
+  </main>
+  <script src="/particles.js?v=39"></script>
+  <script src="/profile.js?v=40"></script>
+</body>
+</html>

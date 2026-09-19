@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GiftGavel Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=40" />
+</head>
+<body class="dashboard-body admin-body">
+  <canvas class="network-canvas" data-theme="dashboard"></canvas>
+  <main class="admin-shell v39-admin-shell">
+    <header class="panel admin-topbar">
+      <div class="admin-brand"><img src="/giftgavel-hammer.png" alt="" /><div><span>OWNER CONSOLE</span><strong>LICENSES</strong></div></div>
+      <div class="admin-top-actions"><span class="admin-owner" id="adminOwner">OWNER</span><button class="btn secondary" id="adminRefreshBtn">REFRESH</button><a class="btn secondary" href="/admin/logout">LOCK</a></div>
+    </header>
+
+    <section class="admin-metrics">
+      <article class="panel"><span>ACTIVE</span><strong id="adminActiveCount">0</strong></article>
+      <article class="panel"><span>TOTAL KEYS</span><strong id="adminKeyCount">0</strong></article>
+      <article class="panel"><span>IN USE</span><strong id="adminActivationCount">0</strong></article>
+      <article class="panel"><span>PAID</span><strong id="adminPaidCount">0</strong></article>
+    </section>
+
+    <section class="panel admin-create-card v39-admin-create">
+      <div class="admin-card-heading"><div class="section-title"><svg class="section-icon ui-line-icon" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"></path></svg><span>Generate Keys</span></div><span>PLAINTEXT IS SHOWN ONCE</span></div>
+      <div class="admin-create-grid v39-admin-create-grid">
+        <label>QUANTITY<input id="adminCount" type="number" min="1" max="100" value="1" /></label>
+        <label>SOURCE<select id="adminCreateSource"><option value="manual">MANUAL</option><option value="sellauth">SELLAUTH STOCK</option></select></label><label>PLAN<input id="adminPlan" value="standard" maxlength="40" /></label>
+        <label>SEATS<input id="adminSeats" type="number" min="1" max="1000" value="1" /></label>
+        <label>EXPIRES<input id="adminDays" type="number" min="1" placeholder="Lifetime" /></label>
+        <label class="admin-note-field">NOTE<input id="adminNote" maxlength="120" placeholder="SellAuth batch, customer, promo…" /></label>
+        <button class="btn primary" id="adminGenerateBtn">GENERATE</button>
+      </div>
+      <div id="adminGeneratedWrap" class="admin-generated-wrap hidden">
+        <div class="admin-generated-actions"><strong id="adminGeneratedLabel">NEW KEYS</strong><button class="btn secondary" id="adminCopyKeysBtn">COPY ALL</button><button class="btn secondary" id="adminDownloadKeysBtn">SELLAUTH TXT</button></div>
+        <pre id="adminGeneratedKey" class="admin-generated-key"></pre>
+      </div>
+    </section>
+
+    <section class="panel admin-list-card v39-admin-list">
+      <div class="admin-list-head"><div class="section-title"><svg class="section-icon ui-line-icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span>License Manager</span></div></div>
+      <div class="admin-filter-bar">
+        <input id="adminSearch" placeholder="Search account, email, prefix, note…" />
+        <select id="adminStatusFilter"><option value="">ALL STATUS</option><option value="active">ACTIVE</option><option value="revoked">REVOKED</option><option value="disabled">DISABLED</option></select>
+        <select id="adminSourceFilter"><option value="">ALL SOURCE</option><option value="manual">MANUAL</option><option value="sellauth">SELLAUTH</option><option value="stripe">STRIPE</option></select>
+        <button class="btn secondary" id="adminExportBtn">EXPORT CSV</button>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>KEY</th><th>STATUS</th><th>ACCOUNT</th><th>PLAN</th><th>SOURCE</th><th>EXPIRES</th><th>NOTE</th><th>ACTIONS</th></tr></thead>
+          <tbody id="adminLicenseRows"></tbody>
+        </table>
+      </div>
+      <div class="admin-pagination"><button id="adminPrevBtn">PREV</button><span id="adminPageLabel">1 / 1</span><button id="adminNextBtn">NEXT</button></div>
+      <div id="adminMessage" class="license-message hidden"></div>
+    </section>
+  </main>
+  <script src="/particles.js?v=39"></script>
+  <script src="/admin.js?v=40"></script>
+</body>
+</html>

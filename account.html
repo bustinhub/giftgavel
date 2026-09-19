@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GiftGavel Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=40" />
+</head>
+<body class="dashboard-body access-body">
+  <canvas class="network-canvas access-network" data-theme="dashboard"></canvas>
+  <main class="account-shell">
+    <section class="account-card panel v38-account-card">
+      <div class="auth-brand-mark account-auth-mark"><img src="/giftgavel-hammer.png" alt="GiftGavel" /></div>
+      <div class="access-kicker">ACCOUNT</div>
+      <h1 class="account-simple-title">WELCOME BACK</h1>
+      <div class="account-tabs">
+        <button id="loginTab" class="account-tab active" type="button">SIGN IN</button>
+        <button id="registerTab" class="account-tab" type="button">CREATE ACCOUNT</button>
+      </div>
+      <form id="loginForm" class="account-form active-form" method="post" action="/account/login">
+        <label>USERNAME OR EMAIL</label>
+        <input name="login" autocomplete="username" required />
+        <label>PASSWORD</label>
+        <input name="password" type="password" maxlength="128" autocomplete="current-password" required />
+        <button class="btn primary" type="submit">SIGN IN</button>
+        <div id="loginError" class="account-error hidden"></div>
+      </form>
+      <form id="registerForm" class="account-form" method="post" action="/account/register">
+        <label>USERNAME</label>
+        <input name="username" minlength="3" maxlength="32" autocomplete="username" required />
+        <label>EMAIL</label>
+        <input name="email" type="email" autocomplete="email" required />
+        <label>PASSWORD</label>
+        <input name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required />
+        <button class="btn primary" type="submit">CREATE ACCOUNT</button>
+        <div id="registerError" class="account-error hidden"></div>
+      </form>
+    </section>
+  </main>
+  <script src="/particles.js?v=39"></script>
+  <script src="/auth-page.js?v=40"></script>
+</body>
+</html>

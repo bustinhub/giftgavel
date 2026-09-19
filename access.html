@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GiftGavel Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=40" />
+</head>
+<body class="dashboard-body access-body">
+  <canvas class="network-canvas access-network" data-theme="dashboard"></canvas>
+  <main class="access-shell">
+    <section class="access-card panel v38-simple-access">
+      <div class="auth-brand-mark"><img src="/giftgavel-hammer.png" alt="GiftGavel" /></div>
+      <div class="access-kicker">PRIVATE ACCESS</div>
+      <h1 class="access-title">ENTER ACCESS CODE</h1>
+      <form class="access-form" method="post" action="/access" autocomplete="off">
+        <label for="accessCode">ACCESS CODE</label>
+        <div class="access-input-wrap">
+          <input id="accessCode" name="code" type="password" autofocus required />
+        </div>
+        <button class="btn primary access-button" type="submit">UNLOCK</button>
+      </form>
+      <div id="accessError" class="access-error hidden">INVALID ACCESS CODE</div>
+    </section>
+  </main>
+  <script src="/particles.js?v=39"></script>
+  <script src="/auth-page.js?v=40"></script>
+</body>
+</html>
