@@ -268,7 +268,7 @@ function drawCoinsChart(points = [], range = "7d") {
   });
 
   ctx.fillStyle = "rgba(255,255,255,.47)";
-  ctx.font = '14px "VT323", monospace';
+  ctx.font = '14px Inter, system-ui, sans-serif';
   ctx.textAlign = "right";
   ctx.fillText(integer(max), pad.left - 7, pad.top + 4);
   ctx.fillText("0", pad.left - 7, pad.top + chartH + 4);

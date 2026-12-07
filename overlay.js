@@ -71,7 +71,7 @@ function participantRow(rank, p = null) {
 
   const marker = document.createElement("div");
   marker.className = "leader-medal-only";
-  marker.textContent = rank === 1 ? "🥇" : rank === 2 ? "🥈" : "🥉";
+  marker.textContent = String(rank).padStart(2, "0");
 
   const avatar = p ? avatarNode(p.avatar) : placeholderAvatar();
 
