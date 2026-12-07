@@ -597,7 +597,7 @@ function findAccountByEmail(email) {
 
 function findAccountByLogin(value) {
   const raw = String(value || "").trim();
-  return raw.includes("@") ? findAccountByEmail(raw) : findAccountByUsername(raw);
+  return findAccountByUsername(raw);
 }
 
 function findAccountByOverlayKey(key) {
@@ -621,21 +621,17 @@ function passwordMatches(password, account) {
   }
 }
 
-function createAccount(username, email, password) {
+function createAccount(username, password) {
   const normalized = normalizeAccountUsername(username);
-  const normalizedEmail = normalizeEmail(email);
   if (normalized.length < 3) throw new Error("Username must be at least 3 characters.");
-  if (!normalizedEmail) throw new Error("Enter a valid email address.");
   const passwordValue = String(password ?? "");
   if (passwordValue.length < 8) throw new Error("Password must be at least 8 characters.");
   if (passwordValue.length > MAX_PASSWORD_LENGTH) throw new Error(`Password must be ${MAX_PASSWORD_LENGTH} characters or fewer.`);
   if (findAccountByUsername(normalized)) throw new Error("That GiftGavel username is already taken.");
-  if (findAccountByEmail(normalizedEmail)) throw new Error("That email is already connected to a GiftGavel account.");
   const { salt, hash } = hashPassword(passwordValue);
   const account = normalizeAccount({
     id: randomId(12),
     username: normalized,
-    email: normalizedEmail,
     displayName: cleanText(username, 32) || normalized,
     passwordSalt: salt,
     passwordHash: hash,
@@ -2388,7 +2384,7 @@ app.get("/account", async (req, res) => {
 app.post("/account/register", rateLimit("register", 10, 15 * 60 * 1000), requireSameOrigin, async (req, res) => {
   if (!isAccessRequest(req)) return res.redirect("/");
   try {
-    const account = createAccount(req.body?.username, req.body?.email, req.body?.password);
+    const account = createAccount(req.body?.username, req.body?.password);
     const token = makeSessionToken(account);
     res.setHeader("Set-Cookie", cookieString(SESSION_COOKIE, token, req, 7 * 24 * 60 * 60));
     return redirectSignedInAccount(req, res, account);
@@ -2401,7 +2397,7 @@ app.post("/account/login", rateLimit("login", 30, 15 * 60 * 1000), requireSameOr
   if (!isAccessRequest(req)) return res.redirect("/");
   const account = findAccountByLogin(req.body?.login || req.body?.username);
   if (!account || !passwordMatches(req.body?.password, account)) {
-    return res.redirect(`/account?loginError=${encodeURIComponent("Invalid username/email or password.")}`);
+    return res.redirect(`/account?loginError=${encodeURIComponent("Invalid username or password.")}`);
   }
   const token = makeSessionToken(account);
   res.setHeader("Set-Cookie", cookieString(SESSION_COOKIE, token, req, 7 * 24 * 60 * 60));
@@ -2469,18 +2465,6 @@ app.get("/api/account-me", (req, res) => {
   if (!account) return res.status(401).json({ ok: false, error: "Sign in first." });
   res.set("Cache-Control", "no-store");
   return res.json({ ok: true, account: { id: account.id, username: account.username, email: account.email || "", createdAt: account.createdAt } });
-});
-
-app.post("/api/account/email", requireSameOrigin, (req, res) => {
-  const account = sessionAccountFromRequest(req);
-  if (!account) return res.status(401).json({ ok: false, error: "Sign in first." });
-  const email = normalizeEmail(req.body?.email);
-  if (!email) return res.status(400).json({ ok: false, error: "Enter a valid email address." });
-  const existing = findAccountByEmail(email);
-  if (existing && existing.id !== account.id) return res.status(409).json({ ok: false, error: "That email is already in use." });
-  account.email = email;
-  saveStore();
-  return res.json({ ok: true, email });
 });
 
 app.post("/api/account/password", requireSameOrigin, (req, res) => {

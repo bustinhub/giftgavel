@@ -21,7 +21,7 @@
         <button id="registerTab" class="account-tab" type="button">CREATE ACCOUNT</button>
       </div>
       <form id="loginForm" class="account-form active-form" method="post" action="/account/login">
-        <label>USERNAME OR EMAIL</label>
+        <label>USERNAME</label>
         <input name="login" autocomplete="username" required />
         <label>PASSWORD</label>
         <input name="password" type="password" maxlength="128" autocomplete="current-password" required />
@@ -31,8 +31,6 @@
       <form id="registerForm" class="account-form" method="post" action="/account/register">
         <label>USERNAME</label>
         <input name="username" minlength="3" maxlength="32" autocomplete="username" required />
-        <label>EMAIL</label>
-        <input name="email" type="email" autocomplete="email" required />
         <label>PASSWORD</label>
         <input name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required />
         <button class="btn primary" type="submit">CREATE ACCOUNT</button>

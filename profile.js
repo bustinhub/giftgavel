@@ -6,7 +6,6 @@ async function load(){
   try{
     const [me, lic]=await Promise.all([req('/api/account-me'),req('/api/license-status')]);
     $('profileUsername').textContent=`@${me.account.username}`;
-    $('profileEmail').value=me.account.email||'';
     const l=lic.license||{};
     $('profileLicenseStatus').textContent=l.active?'ACTIVE':String(l.code||'UNLICENSED').toUpperCase();
     $('profileLicensePlan').textContent=l.plan?String(l.plan).toUpperCase():'—';
@@ -14,7 +13,6 @@ async function load(){
     $('profileDashboardBtn').classList.toggle('disabled-link', !l.active && !l.bypassed);
   }catch(e){show(e.message,'error');}
 }
-$('profileEmailForm').addEventListener('submit',async e=>{e.preventDefault();try{await req('/api/account/email',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('profileEmail').value})});show('EMAIL UPDATED','success');}catch(err){show(err.message,'error');}});
 $('profilePasswordForm').addEventListener('submit',async e=>{e.preventDefault();try{await req('/api/account/password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({currentPassword:$('profileCurrentPassword').value,newPassword:$('profileNewPassword').value})});$('profileCurrentPassword').value='';$('profileNewPassword').value='';show('PASSWORD UPDATED','success');}catch(err){show(err.message,'error');}});
 $('profileOverlayRotateForm').addEventListener('submit',async e=>{
   e.preventDefault();
