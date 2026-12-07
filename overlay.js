@@ -4,6 +4,9 @@ const socket = io({ auth: { overlayKey } });
 
 const els = {
   board: document.getElementById("auctionBoard"),
+  title: document.getElementById("auctionTitle"),
+  connection: document.getElementById("auctionConnection"),
+  lastGift: document.getElementById("auctionLastGift"),
   vouches: document.getElementById("vouchesTag"),
   min: document.getElementById("minimumTag"),
   snipe: document.getElementById("snipeTag"),
@@ -84,6 +87,7 @@ function participantRow(rank, p = null) {
   if (displayName.length > 14) name.classList.add("long-name");
   if (displayName.length > 20) name.classList.add("very-long-name");
   meta.append(name);
+  if (p) { const detail = document.createElement("small"); detail.className = "gg-leader-detail"; detail.textContent = `${Number(p.gifts || 0).toLocaleString()} gifts`; meta.append(detail); }
 
   const total = document.createElement("div");
   total.className = "leader-total";
@@ -97,7 +101,11 @@ function participantRow(rank, p = null) {
   return row;
 }
 
+let lastParticipantsSignature = "";
 function renderParticipants(list = []) {
+  const signature = JSON.stringify(list.slice(0,3));
+  if (signature === lastParticipantsSignature) return;
+  lastParticipantsSignature = signature;
   els.participants.replaceChildren();
   const topThree = list.slice(0, 3);
   for (let rank = 1; rank <= 3; rank++) {
@@ -126,6 +134,12 @@ function winnerMessage(state, top) {
 socket.on("state", state => {
   const a = state.auction;
   const top = state.participants[0] || null;
+  els.title.textContent = a.title || "LIVE AUCTION";
+  const connected = state.connection?.status === "connected";
+  els.connection.textContent = connected ? "LIVE" : "OFFLINE";
+  els.connection.classList.toggle("gg-live", connected);
+  const g = state.lastGift;
+  els.lastGift.textContent = g ? `${g.nickname || g.uniqueId || "Gift"} · ${g.giftName || "Coins"} · ${Number(g.coins || 0).toLocaleString()} coins${g.ignored ? " (below minimum)" : ""}` : "Waiting for gifts";
 
   els.vouches.querySelector("strong").textContent = `${Number(a.vouchesCount || 0).toLocaleString()} VOUCHES`;
   els.vouches.classList.toggle("hidden", !a.vouchesEnabled);
@@ -153,6 +167,7 @@ socket.on("state", state => {
   renderParticipants(state.participants || []);
 });
 
+socket.on("disconnect", () => { els.connection.textContent = "OFFLINE"; els.connection.classList.remove("gg-live"); });
 socket.on("fatal", data => {
   els.winner.textContent = data?.message || "Overlay unavailable";
 });

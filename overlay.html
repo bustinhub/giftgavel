@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=40" />
+  <link rel="stylesheet" href="/styles.css?v=42" />
 </head>
 <body class="overlay-body v40-auction-overlay">
   <main class="overlay-stage">
@@ -22,6 +22,7 @@
       </div>
 
       <section id="auctionBoard" class="auction-board auction-board-v17 auction-board-v40">
+        <div class="gg-board-heading"><span id="auctionTitle">LIVE AUCTION</span><span id="auctionConnection">OFFLINE</span></div>
         <div class="overlay-timer-wrap">
           <div id="phaseBanner" class="phase-banner hidden">SNIPE DELAY</div>
           <div id="timer" class="auction-timer">1:00</div>
@@ -31,6 +32,7 @@
         <div id="winnerBanner" class="winner-banner winner-banner-v17">Waiting for the first gift…</div>
         <div id="participants" class="leaderboard leaderboard-v17"></div>
 
+        <div id="auctionLastGift" class="gg-last-gift">Waiting for gifts</div>
         <footer class="board-footer board-footer-v17">
           <span class="participants-label">Total participants:</span>
           <strong id="participantCount">0</strong>
@@ -40,6 +42,6 @@
   </main>
 
   <script src="/socket.io/socket.io.js"></script>
-  <script src="/overlay.js?v=40"></script>
+  <script src="/overlay.js?v=42"></script>
 </body>
 </html>

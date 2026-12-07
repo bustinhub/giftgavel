@@ -3,6 +3,7 @@ const overlayKey = overlayMatch ? decodeURIComponent(overlayMatch[1]) : "";
 const socket = io({ auth: { overlayKey } });
 
 const ui = {
+  connection: document.getElementById("rouletteConnection"),
   rule: document.getElementById("rouletteEntryRule"),
   timer: document.getElementById("rouletteTimer"),
   status: document.getElementById("rouletteStatus"),
@@ -96,6 +97,7 @@ function renderGrid(roulette) {
     name.className = "roulette-entry-name";
     name.textContent = entry.nickname || entry.uniqueId;
     card.append(name);
+    const ticket = document.createElement("small"); ticket.className = "gg-ticket-number"; ticket.textContent = `#${entry.ticketNumber || 1}`; card.append(ticket);
     ui.grid.append(card);
   }
 
@@ -182,7 +184,8 @@ function animateElimination(lastSpin) {
       const targetCard = target?.id
         ? ui.grid.querySelector(`.roulette-entry-card[data-ticket-id="${CSS.escape(target.id)}"]`)
         : null;
-      const landedCard = targetCard || available[available.length - 1];
+      if (!targetCard) return showElimination(target);
+      const landedCard = targetCard;
       focusCard(landedCard, true);
       landedCard.classList.add("is-roulette-settle");
 
@@ -238,12 +241,14 @@ function render(roulette) {
   renderStatus(roulette);
   renderGrid(roulette);
   updateTimer();
-  animateElimination(roulette.lastSpin);
+  if (roulette.spinning) animateElimination(roulette.lastSpin);
+  else if (roulette.lastSpin?.seq > lastSpinSeq) lastSpinSeq = roulette.lastSpin.seq;
 
   if (!roulette.spinning && lastSpinSeq && !ui.popup.classList.contains("show")) clearFocus();
 }
 
-socket.on("state", state => render(state.roulette || {}));
+socket.on("state", state => { const live = state.connection?.status === "connected"; ui.connection.textContent = live ? "LIVE" : "OFFLINE"; ui.connection.classList.toggle("gg-live", live); render(state.roulette || {}); });
+socket.on("disconnect", () => { ui.connection.textContent = "OFFLINE"; ui.connection.classList.remove("gg-live"); });
 
 socket.on("fatal", data => {
   currentRoulette = null;

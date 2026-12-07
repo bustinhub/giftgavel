@@ -1558,7 +1558,7 @@ function addRouletteEntries(runtime, profile, entryCount) {
 }
 
 function addRouletteGiftCoins(runtime, profile, coins) {
-  if (!runtime.roulette.running) return 0;
+  if (!runtime.roulette.running || runtime.roulette.spinning || runtime.roulette.paused) return 0;
   const user = ensureRouletteUser(runtime, profile);
   if (!user) return 0;
   const amount = Math.max(0, Number(coins) || 0);
@@ -1755,27 +1755,25 @@ function clearAuctionPeople(runtime) {
   runtime.state.auction.enteredSnipeAt = null;
   runtime.state.auction.tieOvertime = false;
   runtime.reachSequence = 0;
-  runtime.recentMessageIds.clear();
 }
 
 function isDuplicateRawGift(runtime, data) {
   const id = cleanText(
-    data?.msgId ?? data?.messageId ?? data?.message_id ?? data?.logId ??
-    data?.transactionId ?? data?.transaction_id ?? "",
+    data?.msgId ?? data?.messageId ?? data?.message_id ?? data?.common?.msgId ?? data?.common?.msg_id ?? "",
     180
   );
   if (!id) return false;
   const now = Date.now();
   const previous = runtime.recentMessageIds.get(id);
-  if (previous && now - previous < 30000) return true;
+  if (previous && now - previous < 120000) return true;
   runtime.recentMessageIds.set(id, now);
   return false;
 }
 
 function normalizeGiftIdentity(data) {
   const user = data?.user || {};
-  const gift = data?.gift || {};
-  const uniqueId = cleanText(user.uniqueId ?? user.unique_id ?? data?.uniqueId ?? "user", 48);
+  const gift = data?.gift || data?.giftDetails || data?.gift_details || {};
+  const uniqueId = cleanText(user.uniqueId ?? user.unique_id ?? data?.uniqueId ?? user.userId ?? user.id ?? data?.userId ?? "", 48);
   const nickname = cleanText(user.nickname ?? user.displayName ?? user.nickName ?? uniqueId, 48);
   return {
     userId: String(user.userId ?? user.user_id ?? user.id ?? uniqueId),
@@ -1826,9 +1824,20 @@ function addParticipantCoins(runtime, identity, coins, giftCount = 0, source = "
 function recordGiftEvent(account, runtime, data) {
   if (isDuplicateRawGift(runtime, data)) return;
   const identity = normalizeGiftIdentity(data);
-  const streak = runtime.giftTracker.process(data);
+  if (!identity.uniqueId) return;
+  const gift = data?.gift || data?.giftDetails || data?.gift_details || {};
+  const giftKey = identity.giftId;
+  runtime.giftValues ??= new Map();
+  if (identity.unitCoins > 0 && giftKey !== "gift") runtime.giftValues.set(giftKey, identity.unitCoins);
+  const unit = identity.unitCoins || (giftKey !== "gift" ? runtime.giftValues.get(giftKey) : 0) || 0;
+  if (!unit) {
+    console.warn("[gift] Missing positive coin value for gift", giftKey);
+    return;
+  }
+  const normalized = { ...data, gift: { ...gift, diamondCount: unit }, repeatCount: data?.repeatCount ?? data?.repeat_count ?? 1, groupId: data?.groupId ?? data?.group_id, repeatEnd: data?.repeatEnd ?? data?.repeat_end };
+  const streak = runtime.giftTracker.process(normalized);
   const deltaQty = safeInt(streak.eventGiftCount, 0, 0, 100000);
-  const addedCoins = safeInt(streak.eventDiamondCount, 0, 0, 1000000000);
+  const addedCoins = safeInt(deltaQty * unit, 0, 0, 1000000000);
   if (deltaQty <= 0 || addedCoins <= 0) return;
 
   addRealGiftStats(account, addedCoins, deltaQty);
@@ -1900,8 +1909,6 @@ function startAuction(account, runtime, input = {}) {
   if (runtime.state.auction.running) return;
   applySettings(account, runtime, input);
   clearAuctionPeople(runtime);
-  runtime.giftTracker.reset();
-  runtime.giftTracker = new GiftStreakTracker();
   runtime.state.auction.running = true;
   runtime.state.auction.paused = false;
   runtime.state.auction.ended = false;
@@ -1946,8 +1953,6 @@ function resetAuction(account, runtime) {
   runtime.state.auction.endAt = null;
   runtime.state.auction.remainingMs = runtime.state.auction.durationSec * 1000;
   clearAuctionPeople(runtime);
-  runtime.giftTracker.reset();
-  runtime.giftTracker = new GiftStreakTracker();
   emitState(account);
 }
 
@@ -2210,7 +2215,7 @@ async function connectDirect(account, runtime, username) {
 
   client.on(EventType.gift, data => {
     if (runtime.liveClient !== client || generation !== runtime.connectGeneration) return;
-    recordGiftEvent(account, runtime, data);
+    try { recordGiftEvent(account, runtime, data); } catch (err) { console.error("[gift] Event processing failed:", err?.message || err); }
   });
 
   const viewerEvents = new Set([
@@ -2968,7 +2973,7 @@ setInterval(() => {
   const now = Date.now();
   for (const runtime of runtimes.values()) {
     for (const [id, when] of runtime.recentMessageIds) {
-      if (now - when > 30000) runtime.recentMessageIds.delete(id);
+      if (now - when > 120000) runtime.recentMessageIds.delete(id);
     }
 
     const account = store.accounts[runtime.accountId];
