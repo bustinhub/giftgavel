@@ -3,7 +3,6 @@ const overlayKey = overlayMatch ? decodeURIComponent(overlayMatch[1]) : "";
 const socket = io({ auth: { overlayKey } });
 
 const ui = {
-  connection: document.getElementById("rouletteConnection"),
   rule: document.getElementById("rouletteEntryRule"),
   timer: document.getElementById("rouletteTimer"),
   status: document.getElementById("rouletteStatus"),
@@ -111,7 +110,7 @@ function renderGrid(roulette) {
   if (!entries.length) {
     const empty = document.createElement("div");
     empty.className = "roulette-empty-state";
-    empty.innerHTML = `<div class="roulette-empty-mark"><span></span><span></span><span></span></div><strong>WAITING FOR ENTRIES</strong><span>Send the entry gift to join</span>`;
+    empty.innerHTML = `<div class="roulette-empty-mark"><span></span><span></span><span></span></div><strong>Waiting for Entries</strong><span>Send the entry gift to join</span>`;
     ui.grid.append(empty);
   }
 }
@@ -120,17 +119,17 @@ function renderStatus(roulette) {
   ui.status.classList.toggle("has-winner", Boolean(roulette.winner));
   ui.status.classList.toggle("is-spinning", Boolean(roulette.spinning));
   if (roulette.winner) {
-    ui.status.textContent = `${roulette.winner.nickname || roulette.winner.uniqueId} WINS`;
+    ui.status.textContent = `${roulette.winner.nickname || roulette.winner.uniqueId} Wins`;
   } else if (roulette.spinning) {
-    ui.status.textContent = "ENTRIES LOCKED · SELECTING…";
+    ui.status.textContent = "Entries Locked · Selecting…";
   } else if (roulette.paused) {
-    ui.status.textContent = "PAUSED";
+    ui.status.textContent = "Paused";
   } else if (roulette.running) {
-    ui.status.textContent = "ENTRIES OPEN";
+    ui.status.textContent = "Entries Open";
   } else if (roulette.entryCount > 0) {
-    ui.status.textContent = "ENTRIES READY";
+    ui.status.textContent = "Entries Ready";
   } else {
-    ui.status.textContent = "WAITING TO START";
+    ui.status.textContent = "Waiting To Start";
   }
 }
 
@@ -154,7 +153,7 @@ function showElimination(target) {
   clearTimeout(popupTimer);
   clearTimeout(popupHideTimer);
   ui.popupAvatar.replaceChildren(avatarElement(target, "roulette-popup-avatar-img"));
-  ui.popupName.textContent = target.nickname || target.uniqueId || "PLAYER";
+  ui.popupName.textContent = target.nickname || target.uniqueId || "Player";
   ui.popupHandle.textContent = `@${target.uniqueId || "player"}`;
   ui.popup.classList.remove("hidden");
   requestAnimationFrame(() => ui.popup.classList.add("show"));
@@ -217,7 +216,7 @@ function animateElimination(lastSpin) {
 function updateTimer() {
   if (!currentRoulette) return;
   if (currentRoulette.spinning) {
-    ui.timer.textContent = "SPIN";
+    ui.timer.textContent = "Spin";
     return;
   }
   if (currentRoulette.paused) {
@@ -234,7 +233,7 @@ function updateTimer() {
 
 function render(roulette) {
   currentRoulette = roulette;
-  ui.rule.textContent = `${Number(roulette.coinsPerEntry || 10).toLocaleString()} COINS`;
+  ui.rule.textContent = `${Number(roulette.coinsPerEntry || 10).toLocaleString()} Coins`;
   ui.people.textContent = Number(roulette.participantCount || 0).toLocaleString();
   ui.entries.textContent = Number(roulette.entryCount || 0).toLocaleString();
   ui.round.textContent = roulette.roundNumber ? Number(roulette.roundNumber).toLocaleString() : "—";
@@ -247,12 +246,11 @@ function render(roulette) {
   if (!roulette.spinning && lastSpinSeq && !ui.popup.classList.contains("show")) clearFocus();
 }
 
-socket.on("state", state => { const live = state.connection?.status === "connected"; ui.connection.textContent = live ? "LIVE" : "OFFLINE"; ui.connection.classList.toggle("gg-live", live); render(state.roulette || {}); });
-socket.on("disconnect", () => { ui.connection.textContent = "OFFLINE"; ui.connection.classList.remove("gg-live"); });
+socket.on("state", state => render(state.roulette || {}));
 
 socket.on("fatal", data => {
   currentRoulette = null;
-  ui.status.textContent = data?.message || "ROULETTE UNAVAILABLE";
+  ui.status.textContent = data?.message || "Roulette Unavailable";
   ui.timer.textContent = "—";
 });
 

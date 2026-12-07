@@ -71,7 +71,7 @@ function setButtonLabel(button, text) {
 
 function setPauseButton(button, paused) {
   if (!button) return;
-  setButtonLabel(button, paused ? "RESUME" : "PAUSE");
+  setButtonLabel(button, paused ? "Resume" : "Pause");
   const icon = button.querySelector?.(".btn-svg");
   if (icon) {
     icon.innerHTML = paused
@@ -216,7 +216,7 @@ function drawCoinsChart(points = [], range = "7d") {
   const values = points.map(point => Math.max(0, Number(point.coins) || 0));
   const max = Math.max(1, ...values);
   const total = values.reduce((sum, value) => sum + value, 0);
-  ui.chartRangeTotal.textContent = `${integer(total)} COINS`;
+  ui.chartRangeTotal.textContent = `${integer(total)} Coins`;
 
   for (let i = 0; i < 4; i++) {
     const y = pad.top + chartH * i / 3;
@@ -313,7 +313,7 @@ function renderPeriod(coinsEl, usdEl, bestEl, period = {}) {
 }
 
 function renderOverview(overview = {}) {
-  ui.statLiveStatus.textContent = overview.isLive ? "LIVE" : "OFFLINE";
+  ui.statLiveStatus.textContent = overview.isLive ? "Live" : "Offline";
   ui.statLiveStatus.classList.toggle("live-value", Boolean(overview.isLive));
   ui.statChannel.textContent = overview.username ? `@${overview.username}` : "@—";
   ui.statViewers.textContent = integer(overview.currentViewers);
@@ -374,7 +374,7 @@ function updateRouletteCountdown() {
   const roulette = currentState?.roulette || {};
   let text;
   if (roulette.spinning) {
-    text = "SPIN";
+    text = "Spin";
   } else if (roulette.paused) {
     text = formatRouletteTimer(Math.max(0, Number(roulette.remainingMs) || 0));
   } else if (roulette.running && roulette.roundEndAt) {
@@ -421,11 +421,11 @@ function renderRouletteForceWin(roulette = {}) {
 
   if (ui.rouletteForceWinBtn) {
     ui.rouletteForceWinBtn.classList.toggle("active", selectedIsForced);
-    setButtonLabel(ui.rouletteForceWinBtn, selectedIsForced ? "FORCE WIN: ON" : "FORCE WIN");
+    setButtonLabel(ui.rouletteForceWinBtn, selectedIsForced ? "FORCE WIN: ON" : "Force Win");
   }
   if (ui.rouletteForceWinNote) {
     if (selectedIsForced) {
-      ui.rouletteForceWinNote.textContent = "PROTECTED UNTIL FINAL";
+      ui.rouletteForceWinNote.textContent = "Protected Until Final";
     } else if (forced?.uniqueId) {
       ui.rouletteForceWinNote.textContent = `PROTECTING @${forced.uniqueId}`;
     } else {
@@ -576,10 +576,10 @@ ui.lookupProfileBtn.addEventListener("click", async () => {
   const username = ui.manualProfileUsername.value.trim().replace(/^@+/, "");
   if (!username) return showToast("Enter a TikTok username.");
   ui.lookupProfileBtn.disabled = true;
-  ui.lookupProfileBtn.textContent = "SEARCHING…";
+  ui.lookupProfileBtn.textContent = "Searching…";
   const result = await ack("lookupTikTokProfile", { username });
   ui.lookupProfileBtn.disabled = false;
-  ui.lookupProfileBtn.textContent = "SEARCH";
+  ui.lookupProfileBtn.textContent = "Search";
   if (!result?.ok) return showToast(result?.error || "Could not find that TikTok profile.");
   renderManualProfile(result.profile);
   showToast(`Selected @${result.profile.uniqueId}.`);
@@ -693,10 +693,10 @@ ui.rouletteLookupProfileBtn?.addEventListener("click", async () => {
   const username = ui.rouletteProfileUsername.value.trim().replace(/^@+/, "");
   if (!username) return showToast("Enter a TikTok username.");
   ui.rouletteLookupProfileBtn.disabled = true;
-  ui.rouletteLookupProfileBtn.textContent = "SEARCHING…";
+  ui.rouletteLookupProfileBtn.textContent = "Searching…";
   const result = await ack("lookupTikTokProfile", { username });
   ui.rouletteLookupProfileBtn.disabled = false;
-  ui.rouletteLookupProfileBtn.textContent = "SEARCH";
+  ui.rouletteLookupProfileBtn.textContent = "Search";
   if (!result?.ok) return showToast(result?.error || "Could not find that TikTok profile.");
   renderRouletteProfile(result.profile);
   showToast(`Selected @${result.profile.uniqueId}.`);
@@ -780,7 +780,7 @@ socket.on("state", state => {
   renderRouletteState(state.roulette || {}, state.connection || {});
 
   ui.message.textContent = state.connection.message;
-  ui.pill.textContent = state.connection.status.toUpperCase();
+  ui.pill.textContent = state.connection.status.replace(/^./, c => c.toUpperCase());
   ui.pill.className = `status-pill ${state.connection.status}`;
   ui.start.disabled = state.auction.running;
   if (ui.pause) {

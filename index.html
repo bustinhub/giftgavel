@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="/styles.css?v=43" rel="stylesheet">
+<link href="/styles.css?v=44" rel="stylesheet">
 </link></head>
 <body class="dashboard-body">
 <canvas class="network-canvas" data-theme="dashboard"></canvas>
@@ -27,53 +27,53 @@
 <button class="view-tab" id="overlayTab">Overlay</button>
 </nav>
 <div class="topbar-right">
-<a class="account-pill" id="accountPill" href="/profile"><svg class="topbar-user-icon ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"></circle><path d="M5.5 20a6.5 6.5 0 0 1 13 0"></path></svg><span class="account-pill-label">ACCOUNT</span></a>
-<div class="status-pill disconnected" id="connectionPill">DISCONNECTED</div>
-<a class="logout-link" href="/lock"><svg class="lock-glyph ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg> LOCK</a>
+<a class="account-pill" id="accountPill" href="/profile"><svg class="topbar-user-icon ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"></circle><path d="M5.5 20a6.5 6.5 0 0 1 13 0"></path></svg><span class="account-pill-label">Account</span></a>
+<div class="status-pill disconnected" id="connectionPill">Disconnected</div>
+<a class="logout-link" href="/lock"><svg class="lock-glyph ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg> Lock</a>
 </div>
 </header>
 <section class="page-shell">
 <div class="view active-view overview-screen" id="overviewView">
 <div class="overview-top-grid">
 <article class="panel metric-card">
-<div class="metric-label">LIVE STATUS</div>
-<strong id="statLiveStatus">OFFLINE</strong>
+<div class="metric-label">Live Status</div>
+<strong id="statLiveStatus">Offline</strong>
 <small id="statChannel">@—</small>
 </article>
 <article class="panel metric-card">
-<div class="metric-label">THIS LIVE</div>
+<div class="metric-label">This Live</div>
 <strong><span id="statCurrentCoins">0</span> <span class="metric-unit">coins</span></strong>
 <small id="statCurrentUsd">~$0.00000</small>
 </article>
 <article class="panel metric-card metric-card-featured">
-<div class="metric-label">ALL-TIME COINS</div>
+<div class="metric-label">All-Time Coins</div>
 <strong id="statTotalCoins">0</strong>
 <small id="statTotalUsd">~$0.00000</small>
 </article>
 <article class="panel metric-card">
-<div class="metric-label">CONCURRENT VIEWERS</div>
+<div class="metric-label">Concurrent Viewers</div>
 <strong id="statViewers">0</strong>
 <small id="statPeakViewers">Peak 0</small>
 </article>
 </div>
 <section class="period-grid">
 <article class="panel period-card">
-<span>LAST 24 HOURS</span>
+<span>Last 24 Hours</span>
 <strong id="dailyCoins">0 coins</strong>
-<small><span id="dailyUsd">~$0.00000</span> · BEST <b id="bestDaily">0</b></small>
+<small><span id="dailyUsd">~$0.00000</span> · Best <b id="bestDaily">0</b></small>
 </article>
 <article class="panel period-card">
-<span>LAST 7 DAYS</span>
+<span>Last 7 Days</span>
 <strong id="weeklyCoins">0 coins</strong>
-<small><span id="weeklyUsd">~$0.00000</span> · BEST <b id="bestWeekly">0</b></small>
+<small><span id="weeklyUsd">~$0.00000</span> · Best <b id="bestWeekly">0</b></small>
 </article>
 <article class="panel period-card">
-<span>LAST 30 DAYS</span>
+<span>Last 30 Days</span>
 <strong id="monthlyCoins">0 coins</strong>
-<small><span id="monthlyUsd">~$0.00000</span> · BEST <b id="bestMonthly">0</b></small>
+<small><span id="monthlyUsd">~$0.00000</span> · Best <b id="bestMonthly">0</b></small>
 </article>
 <article class="panel period-card">
-<span>TOTAL REAL GIFTS</span>
+<span>Total Real Gifts</span>
 <strong id="statTotalGifts">0</strong>
 <small id="statTrackedLives">0 tracked LIVEs</small>
 </article>
@@ -94,19 +94,19 @@
 <button class="range-btn" data-range="1d">1D</button>
 <button class="range-btn active" data-range="7d">7D</button>
 <button class="range-btn" data-range="30d">30D</button>
-<button class="range-btn" data-range="all">ALL</button>
+<button class="range-btn" data-range="all">All</button>
 </div>
-<div class="chart-range-total" id="chartRangeTotal">0 COINS</div>
+<div class="chart-range-total" id="chartRangeTotal">0 Coins</div>
 </div>
 <div class="chart-wrap" id="chartWrap">
 <canvas height="270" id="coinsChart" width="1100"></canvas>
 <div class="chart-tooltip hidden" id="chartTooltip"></div>
 </div>
 <div class="overview-status-row">
-<div><span>GIFTS THIS LIVE</span><strong id="statCurrentGifts">0</strong></div>
-<div><span>COINS / MIN</span><strong id="statCoinsPerMinute">0.0</strong></div>
-<div><span>LIVE DURATION</span><strong id="statLiveDuration">0:00</strong></div>
-<div><span>BEST LIVE</span><strong id="statBestLiveCoins">0</strong></div>
+<div><span>Gifts This Live</span><strong id="statCurrentGifts">0</strong></div>
+<div><span>Coins / Min</span><strong id="statCoinsPerMinute">0.0</strong></div>
+<div><span>Live Duration</span><strong id="statLiveDuration">0:00</strong></div>
+<div><span>Best Live</span><strong id="statBestLiveCoins">0</strong></div>
 </div>
 <span class="hidden" id="statBestPeak">0</span>
 <span class="hidden" id="statAvgCoins">0</span>
@@ -126,8 +126,8 @@
 <span>@</span>
 <input autocomplete="off" id="username" placeholder="your LIVE username"/>
 </div>
-<button class="btn primary" id="connectBtn">CONNECT</button>
-<button class="btn secondary" id="disconnectBtn">DISCONNECT</button>
+<button class="btn primary" id="connectBtn">Connect</button>
+<button class="btn secondary" id="disconnectBtn">Disconnect</button>
 </div>
 <div class="cooldown-message hidden" id="cooldownMessage"></div>
 </section><div class="control-main-column">
@@ -136,24 +136,24 @@
 <section class="panel control-card auction-setup-card clean-control-card">
 <div class="section-title"><svg class="section-icon ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.86 2.86-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21H9.55v-.1A1.7 1.7 0 0 0 8.5 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.86-2.86.06-.06A1.7 1.7 0 0 0 4.1 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H2.3V9.55h.1A1.7 1.7 0 0 0 4.1 8.5a1.7 1.7 0 0 0-.34-1.88l-.06-.06L6.56 3.7l.06.06A1.7 1.7 0 0 0 8.5 4.1a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V2.3h4.05v.1A1.7 1.7 0 0 0 15 4.1a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.86 2.86-.06.06A1.7 1.7 0 0 0 19.4 8.5a1.7 1.7 0 0 0 .6 1 1.7 1.7 0 0 0 1.1.4h.1v4.05h-.1A1.7 1.7 0 0 0 19.4 15Z"></path></svg><span>Auction Setup</span></div>
 <div class="form-grid polished-form compact-form v38-auction-form">
-<div class="field wide"><label>AUCTION TITLE</label><input id="title" maxlength="40" value="LIVE AUCTION"/></div>
-<div class="field"><label>COUNTDOWN</label><div class="input-suffix"><input id="durationSec" min="5" type="number" value="60"/><span>SEC</span></div></div>
-<div class="field"><label>MINIMUM GIFT</label><div class="input-suffix"><input id="minGiftCoins" min="0" type="number" value="0"/><span>COINS</span></div></div>
-<div class="field snipe-field"><label>SNIPE DELAY</label><div class="input-suffix"><input id="snipeSec" min="0" type="number" value="25"/><span>SEC</span></div></div>
-<div class="field vouches-clean-field"><label>VOUCHES</label><div class="vouches-clean-row"><label class="toggle-control clean-toggle" title="Show Vouches"><input id="vouchesEnabled" type="checkbox"/><span class="toggle-track"></span></label><div class="input-suffix vouches-count-input"><input id="vouchesCount" min="0" type="number" value="0"/><span>COUNT</span></div></div></div>
+<div class="field wide"><label>Auction Title</label><input id="title" maxlength="40" value="LIVE AUCTION"/></div>
+<div class="field"><label>Countdown</label><div class="input-suffix"><input id="durationSec" min="5" type="number" value="60"/><span>Sec</span></div></div>
+<div class="field"><label>Minimum Gift</label><div class="input-suffix"><input id="minGiftCoins" min="0" type="number" value="0"/><span>Coins</span></div></div>
+<div class="field snipe-field"><label>Snipe Delay</label><div class="input-suffix"><input id="snipeSec" min="0" type="number" value="25"/><span>Sec</span></div></div>
+<div class="field vouches-clean-field"><label>Vouches</label><div class="vouches-clean-row"><label class="toggle-control clean-toggle" title="Show Vouches"><input id="vouchesEnabled" type="checkbox"/><span class="toggle-track"></span></label><div class="input-suffix vouches-count-input"><input id="vouchesCount" min="0" type="number" value="0"/><span>Count</span></div></div></div>
 <div class="auction-mini-options">
-<label class="mini-option"><svg class="mini-option-svg ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg><span class="mini-option-copy"><strong>NO MINIMUM</strong></span><span class="toggle-control clean-toggle"><input id="noMinimumEnabled" type="checkbox" checked/><span class="toggle-track"></span></span></label>
-<label class="mini-option"><svg class="mini-option-svg ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h8M8 17h8"></path><path d="m15 4 3 3-3 3M9 14l-3 3 3 3"></path></svg><span class="mini-option-copy"><strong>AUTO TIE</strong></span><span class="auto-tie-toggle"><input id="autoTieEnabled" type="checkbox"/><span class="auto-tie-track"></span></span></label>
+<label class="mini-option"><svg class="mini-option-svg ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg><span class="mini-option-copy"><strong>No Minimum</strong></span><span class="toggle-control clean-toggle"><input id="noMinimumEnabled" type="checkbox" checked/><span class="toggle-track"></span></span></label>
+<label class="mini-option"><svg class="mini-option-svg ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h8M8 17h8"></path><path d="m15 4 3 3-3 3M9 14l-3 3 3 3"></path></svg><span class="mini-option-copy"><strong>Auto Tie</strong></span><span class="auto-tie-toggle"><input id="autoTieEnabled" type="checkbox"/><span class="auto-tie-track"></span></span></label>
 </div>
 </div>
 </section>
 <section class="panel control-card launch-card clean-control-card">
 <div class="section-title"><svg class="section-icon section-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12 7 4.8Z"></path></svg><span>Run Auction</span></div>
 <div class="launch-buttons">
-<button class="btn primary launch-main" id="startBtn"><svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg><span class="btn-label">START AUCTION</span></button>
-<button class="btn secondary" id="pauseBtn" disabled><svg class="btn-svg pause-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3" height="14" rx="1"></rect><rect x="14" y="5" width="3" height="14" rx="1"></rect></svg><span class="btn-label">PAUSE</span></button>
-<button class="btn danger" id="endBtn" disabled><svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"></rect></svg><span class="btn-label">END AUCTION</span></button>
-<button class="btn secondary" id="resetBtn"><svg class="btn-svg ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"></path><path d="M19 11a7 7 0 1 0 1 5"></path></svg><span class="btn-label">RESET</span></button>
+<button class="btn primary launch-main" id="startBtn"><svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg><span class="btn-label">Start Auction</span></button>
+<button class="btn secondary" id="pauseBtn" disabled><svg class="btn-svg pause-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3" height="14" rx="1"></rect><rect x="14" y="5" width="3" height="14" rx="1"></rect></svg><span class="btn-label">Pause</span></button>
+<button class="btn danger" id="endBtn" disabled><svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"></rect></svg><span class="btn-label">End Auction</span></button>
+<button class="btn secondary" id="resetBtn"><svg class="btn-svg ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"></path><path d="M19 11a7 7 0 1 0 1 5"></path></svg><span class="btn-label">Reset</span></button>
 </div>
 </section>
 <section class="panel manual-bidder-card clean-manual-card">
@@ -164,13 +164,13 @@
 </div>
 <div class="manual-bidder-grid">
 <div class="profile-search-side">
-<label>TIKTOK PROFILE</label>
+<label>TikTok Profile</label>
 <div class="profile-search-row">
 <div class="username-input">
 <span>@</span>
 <input autocomplete="off" id="manualProfileUsername" placeholder="search username"/>
 </div>
-<button class="btn secondary" id="lookupProfileBtn">SEARCH</button>
+<button class="btn secondary" id="lookupProfileBtn">Search</button>
 </div>
 <div class="selected-profile empty-profile" id="manualProfileResult">
 <div class="selected-avatar" id="manualAvatar">?</div>
@@ -182,7 +182,7 @@
 </div>
 </div>
 <div class="manual-amount-side">
-<label>ADD COINS</label>
+<label>Add Coins</label>
 <div class="quick-add-grid">
 <button class="quick-add" data-coins="1">+1</button>
 <button class="quick-add" data-coins="10">+10</button>
@@ -192,8 +192,8 @@
 <button class="quick-add" data-coins="1000">+1K</button>
 </div>
 <div class="custom-add-row">
-<div class="input-suffix"><input id="manualCustomCoins" min="1" type="number" value="25"/><span>COINS</span></div>
-<button class="btn primary" id="manualCustomAddBtn">ADD</button>
+<div class="input-suffix"><input id="manualCustomCoins" min="1" type="number" value="25"/><span>Coins</span></div>
+<button class="btn primary" id="manualCustomAddBtn">Add</button>
 </div>
 </div>
 </div>
@@ -204,12 +204,12 @@
 <section class="panel control-preview-card clean-preview-card">
 <div class="control-preview-head">
 <div class="section-title"><svg class="section-icon ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>Live Board</span></div>
-<span class="clean-live-label">PREVIEW</span>
+<span class="clean-live-label">Preview</span>
 </div>
 <div class="control-preview-window">
 <iframe id="controlPreviewFrame" title="Auction Board Preview"></iframe>
 </div>
-<button class="btn secondary control-open-overlay" id="controlOpenOverlayBtn">OPEN FULL OVERLAY</button>
+<button class="btn secondary control-open-overlay" id="controlOpenOverlayBtn">Open Full Overlay</button>
 </section>
 </aside>
 </div>
@@ -227,8 +227,8 @@
 <span>@</span>
 <input autocomplete="off" id="rouletteUsername" placeholder="your LIVE username"/>
 </div>
-<button class="btn primary" id="rouletteConnectBtn">CONNECT</button>
-<button class="btn secondary" id="rouletteDisconnectBtn">DISCONNECT</button>
+<button class="btn primary" id="rouletteConnectBtn">Connect</button>
+<button class="btn secondary" id="rouletteDisconnectBtn">Disconnect</button>
 </div>
 </section><div class="roulette-control-stack">
 
@@ -236,12 +236,12 @@
 <div class="section-title"><svg class="section-icon ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.86 2.86-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21H9.55v-.1A1.7 1.7 0 0 0 8.5 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.86-2.86.06-.06A1.7 1.7 0 0 0 4.1 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H2.3V9.55h.1A1.7 1.7 0 0 0 4.1 8.5a1.7 1.7 0 0 0-.34-1.88l-.06-.06L6.56 3.7l.06.06A1.7 1.7 0 0 0 8.5 4.1a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V2.3h4.05v.1A1.7 1.7 0 0 0 15 4.1a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.86 2.86-.06.06A1.7 1.7 0 0 0 19.4 8.5a1.7 1.7 0 0 0 .6 1 1.7 1.7 0 0 0 1.1.4h.1v4.05h-.1A1.7 1.7 0 0 0 19.4 15Z"></path></svg><span>Roulette Setup</span></div>
 <div class="roulette-setting-grid v39-roulette-setting-grid">
 <div class="field">
-<label>ENTRY PRICE</label>
-<div class="input-suffix"><input id="rouletteCoinsPerEntry" min="1" type="number" value="10"/><span>COINS</span></div>
+<label>Entry Price</label>
+<div class="input-suffix"><input id="rouletteCoinsPerEntry" min="1" type="number" value="10"/><span>Coins</span></div>
 </div>
 <div class="field">
-<label>JOIN WINDOW</label>
-<div class="input-suffix"><input id="rouletteRoundSec" max="300" min="3" type="number" value="15"/><span>SEC</span></div>
+<label>Join Window</label>
+<div class="input-suffix"><input id="rouletteRoundSec" max="300" min="3" type="number" value="15"/><span>Sec</span></div>
 </div>
 <span id="rouletteSetupCountdown" class="hidden">0:15</span>
 </div>
@@ -253,34 +253,34 @@
 <div class="sr-only" id="rouletteRunStatus" aria-live="polite">Ready to start.</div>
 </div>
 <div class="roulette-round-readout">
-<span>NEXT SPIN</span>
+<span>Next Spin</span>
 <strong id="rouletteCountdown">0:15</strong>
 </div>
 </div>
 <div class="roulette-run-buttons v39-roulette-run-buttons">
-<button class="btn primary" id="rouletteStartBtn"><svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg><span class="btn-label">START ROULETTE</span></button>
-<button class="btn secondary" id="rouletteSpinBtn"><svg class="btn-svg ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"></path><path d="M20 4v6h-6"></path></svg><span class="btn-label">SPIN NOW</span></button>
-<button class="btn secondary" id="roulettePauseBtn" disabled><svg class="btn-svg pause-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3" height="14" rx="1"></rect><rect x="14" y="5" width="3" height="14" rx="1"></rect></svg><span class="btn-label">PAUSE</span></button>
-<button class="btn danger" id="rouletteEndBtn" disabled><svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"></rect></svg><span class="btn-label">END</span></button>
-<button class="btn secondary" id="rouletteResetBtn"><svg class="btn-svg ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"></path><path d="M19 11a7 7 0 1 0 1 5"></path></svg><span class="btn-label">RESET</span></button>
+<button class="btn primary" id="rouletteStartBtn"><svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg><span class="btn-label">Start Roulette</span></button>
+<button class="btn secondary" id="rouletteSpinBtn"><svg class="btn-svg ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"></path><path d="M20 4v6h-6"></path></svg><span class="btn-label">Spin Now</span></button>
+<button class="btn secondary" id="roulettePauseBtn" disabled><svg class="btn-svg pause-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3" height="14" rx="1"></rect><rect x="14" y="5" width="3" height="14" rx="1"></rect></svg><span class="btn-label">Pause</span></button>
+<button class="btn danger" id="rouletteEndBtn" disabled><svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"></rect></svg><span class="btn-label">End</span></button>
+<button class="btn secondary" id="rouletteResetBtn"><svg class="btn-svg ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"></path><path d="M19 11a7 7 0 1 0 1 5"></path></svg><span class="btn-label">Reset</span></button>
 </div>
 <div class="roulette-stat-strip v39-roulette-stat-strip">
-<div><span>PEOPLE</span><strong id="roulettePeopleStat">0</strong></div>
-<div><span>ENTRIES</span><strong id="rouletteEntriesStat">0</strong></div>
-<div><span>ROUND</span><strong id="rouletteRoundStat">—</strong></div>
+<div><span>People</span><strong id="roulettePeopleStat">0</strong></div>
+<div><span>Entries</span><strong id="rouletteEntriesStat">0</strong></div>
+<div><span>Round</span><strong id="rouletteRoundStat">—</strong></div>
 </div>
 </section>
 <section class="panel roulette-manual-card">
 <div class="section-title"><svg class="section-icon ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3.5 20v-1.2A5 5 0 0 1 8.5 14h1A5 5 0 0 1 14.5 18.8V20"></path><path d="M15 5.5a3 3 0 0 1 0 5.8M16.5 14a4.6 4.6 0 0 1 4 4.6V20"></path></svg><span>Manual Entry</span></div>
 <div class="roulette-manual-grid v39-roulette-manual-grid">
 <div class="profile-search-side">
-<label>TIKTOK PROFILE</label>
+<label>TikTok Profile</label>
 <div class="profile-search-row">
 <div class="username-input">
 <span>@</span>
 <input autocomplete="off" id="rouletteProfileUsername" placeholder="search username"/>
 </div>
-<button class="btn secondary" id="rouletteLookupProfileBtn">SEARCH</button>
+<button class="btn secondary" id="rouletteLookupProfileBtn">Search</button>
 </div>
 <div class="selected-profile empty-profile" id="rouletteProfileResult">
 <div class="selected-avatar" id="rouletteAvatar">?</div>
@@ -292,22 +292,22 @@
 </div>
 </div>
 <div class="manual-amount-side">
-<label>QUICK ADD</label>
+<label>Quick Add</label>
 <div class="roulette-quick-grid">
 <button class="roulette-quick-add" data-entries="1">+1</button>
 <button class="roulette-quick-add" data-entries="2">+2</button>
 <button class="roulette-quick-add" data-entries="5">+5</button>
 <button class="roulette-quick-add" data-entries="10">+10</button>
 </div>
-<label class="roulette-custom-label">CUSTOM AMOUNT</label>
+<label class="roulette-custom-label">Custom Amount</label>
 <div class="custom-add-row roulette-custom-add">
-<div class="input-suffix"><input id="rouletteCustomEntries" max="5000" min="1" type="number" value="1"/><span>ENTRIES</span></div>
-<button class="btn primary" id="rouletteCustomAddBtn">ADD</button>
+<div class="input-suffix"><input id="rouletteCustomEntries" max="5000" min="1" type="number" value="1"/><span>Entries</span></div>
+<button class="btn primary" id="rouletteCustomAddBtn">Add</button>
 </div>
 </div>
 <div class="roulette-force-side">
-<label>FORCE WIN</label>
-<button class="btn secondary roulette-force-win-btn" id="rouletteForceWinBtn" type="button"><svg class="btn-svg ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v3a4 4 0 0 1-8 0V4Z"></path><path d="M8 6H5v1a4 4 0 0 0 4 4M16 6h3v1a4 4 0 0 1-4 4M12 11v5M8 20h8M9 16h6"></path></svg><span class="btn-label">FORCE WIN</span></button>
+<label>Force Win</label>
+<button class="btn secondary roulette-force-win-btn" id="rouletteForceWinBtn" type="button"><svg class="btn-svg ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v3a4 4 0 0 1-8 0V4Z"></path><path d="M8 6H5v1a4 4 0 0 0 4 4M16 6h3v1a4 4 0 0 1-4 4M12 11v5M8 20h8M9 16h6"></path></svg><span class="btn-label">Force Win</span></button>
 <div class="roulette-force-win-note" id="rouletteForceWinNote"></div>
 </div>
 </div>
@@ -317,12 +317,12 @@
 <section class="panel control-preview-card roulette-preview-card">
 <div class="control-preview-head">
 <div class="section-title"><svg class="section-icon ui-line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>Live Board</span></div>
-<span class="clean-live-label">PREVIEW</span>
+<span class="clean-live-label">Preview</span>
 </div>
 <div class="control-preview-window roulette-preview-window">
 <iframe id="roulettePreviewFrame" title="Roulette Board Preview"></iframe>
 </div>
-<button class="btn secondary control-open-overlay" id="rouletteOpenOverlayBtn">OPEN FULL OVERLAY</button>
+<button class="btn secondary control-open-overlay" id="rouletteOpenOverlayBtn">Open Full Overlay</button>
 </section>
 </aside>
 </div>
@@ -331,14 +331,14 @@
 <div class="view overlay-screen" id="overlayView">
 <div class="overlay-catalog">
 <section class="panel overlay-game-card">
-<div class="overlay-game-head"><div><div class="source-eyebrow">GAME 01</div><div class="section-title">Auction Board</div><div class="section-sub">LIVE Studio source.</div></div><span class="game-ready-tag">READY</span></div>
-<div class="overlay-source-block"><label>LIVE STUDIO LINK</label><code class="overlay-link-code" id="publicOverlayUrl">Loading…</code><div class="button-row"><button class="btn primary" id="copyPublicOverlayBtn">COPY LINK</button><button class="btn secondary" id="openPublicOverlayBtn">OPEN</button></div></div>
+<div class="overlay-game-head"><div><div class="section-title">Auction Board</div><div class="section-sub">LIVE Studio source.</div></div><span class="game-ready-tag">Ready</span></div>
+<div class="overlay-source-block"><label>Live Studio Link</label><code class="overlay-link-code" id="publicOverlayUrl">Loading…</code><div class="button-row"><button class="btn primary" id="copyPublicOverlayBtn">Copy Link</button><button class="btn secondary" id="openPublicOverlayBtn">Open</button></div></div>
 </section>
 <section class="panel overlay-game-card">
-<div class="overlay-game-head"><div><div class="source-eyebrow">GAME 02</div><div class="section-title">Roulette</div><div class="section-sub">LIVE Studio source.</div></div><span class="game-ready-tag">READY</span></div>
-<div class="overlay-source-block"><label>LIVE STUDIO LINK</label><code class="overlay-link-code" id="publicRouletteUrl">Loading…</code><div class="button-row"><button class="btn primary" id="copyPublicRouletteBtn">COPY LINK</button><button class="btn secondary" id="openPublicRouletteBtn">OPEN</button></div></div>
+<div class="overlay-game-head"><div><div class="section-title">Roulette</div><div class="section-sub">LIVE Studio source.</div></div><span class="game-ready-tag">Ready</span></div>
+<div class="overlay-source-block"><label>Live Studio Link</label><code class="overlay-link-code" id="publicRouletteUrl">Loading…</code><div class="button-row"><button class="btn primary" id="copyPublicRouletteBtn">Copy Link</button><button class="btn secondary" id="openPublicRouletteBtn">Open</button></div></div>
 </section>
-<section class="panel estimate-range-card"><div><span>CREATOR ESTIMATE</span><strong>$0.00525 / coin</strong></div><small>GiftGavel estimate.</small></section>
+<section class="panel estimate-range-card"><div><span>Creator Estimate</span><strong>$0.00525 / coin</strong></div><small>GiftGavel estimate.</small></section>
 </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -346,6 +346,6 @@
 </main>
 <script src="/socket.io/socket.io.js"></script>
 <script src="/particles.js?v=39"></script>
-<script src="/control.js?v=43"></script>
+<script src="/control.js?v=44"></script>
 </body>
 </html>

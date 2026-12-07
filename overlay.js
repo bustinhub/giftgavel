@@ -5,8 +5,6 @@ const socket = io({ auth: { overlayKey } });
 const els = {
   board: document.getElementById("auctionBoard"),
   title: document.getElementById("auctionTitle"),
-  connection: document.getElementById("auctionConnection"),
-  lastGift: document.getElementById("auctionLastGift"),
   vouches: document.getElementById("vouchesTag"),
   min: document.getElementById("minimumTag"),
   snipe: document.getElementById("snipeTag"),
@@ -123,30 +121,25 @@ function winnerMessage(state, top) {
     ).toLocaleString()} coins`;
   }
   if (state.auction.phase === "tie_overtime") {
-    return "TIE // OVERTIME";
+    return "Tie · Overtime";
   }
   if (top) {
     return `${top.nickname || top.uniqueId} is leading`;
   }
-  return state.auction.running ? "Waiting for the first gift…" : "Auction board ready";
+  return "";
 }
 
 socket.on("state", state => {
   const a = state.auction;
   const top = state.participants[0] || null;
-  els.title.textContent = a.title || "LIVE AUCTION";
-  const connected = state.connection?.status === "connected";
-  els.connection.textContent = connected ? "LIVE" : "OFFLINE";
-  els.connection.classList.toggle("gg-live", connected);
-  const g = state.lastGift;
-  els.lastGift.textContent = g ? `${g.nickname || g.uniqueId || "Gift"} · ${g.giftName || "Coins"} · ${Number(g.coins || 0).toLocaleString()} coins${g.ignored ? " (below minimum)" : ""}` : "Waiting for gifts";
+  els.title.textContent = a.title || "Live Auction";
 
-  els.vouches.querySelector("strong").textContent = `${Number(a.vouchesCount || 0).toLocaleString()} VOUCHES`;
+  els.vouches.querySelector("strong").textContent = `${Number(a.vouchesCount || 0).toLocaleString()} Vouches`;
   els.vouches.classList.toggle("hidden", !a.vouchesEnabled);
 
-  els.min.querySelector("strong").textContent = a.minGiftCoins > 0 ? `MINIMUM ${Number(a.minGiftCoins).toLocaleString()} COINS` : "NO MINIMUM";
+  els.min.querySelector("strong").textContent = a.minGiftCoins > 0 ? `Minimum ${Number(a.minGiftCoins).toLocaleString()} Coins` : "No Minimum";
 
-  els.snipe.textContent = `${a.snipeSec}S`;
+  els.snipe.textContent = `${a.snipeSec}s`;
   els.timer.textContent = fmtTime(a.remainingMs || 0);
   els.participantCount.textContent =
     Number(state.participantCount || 0).toLocaleString();
@@ -155,19 +148,20 @@ socket.on("state", state => {
   const inTieOvertime = a.phase === "tie_overtime" && a.running;
   const isPaused = Boolean(a.paused && a.running);
 
-  els.phaseBanner.textContent = inTieOvertime ? "TIE OVERTIME" : "SNIPE DELAY";
+  els.phaseBanner.textContent = inTieOvertime ? "Tie Overtime" : "Snipe Delay";
   els.phaseBanner.classList.toggle("hidden", !inSnipe && !inTieOvertime);
   els.phaseBanner.classList.toggle("tie-overtime-banner", inTieOvertime);
 
   els.timer.classList.toggle("snipe-timer", inSnipe);
   els.timer.classList.toggle("tie-overtime-timer", inTieOvertime);
 
-  els.phaseSubtext.textContent = isPaused ? "PAUSED" : "";
+  els.phaseSubtext.textContent = isPaused ? "Paused" : "";
   els.winner.textContent = winnerMessage(state, top);
+  els.winner.classList.toggle("hidden", !els.winner.textContent);
   renderParticipants(state.participants || []);
 });
 
-socket.on("disconnect", () => { els.connection.textContent = "OFFLINE"; els.connection.classList.remove("gg-live"); });
 socket.on("fatal", data => {
   els.winner.textContent = data?.message || "Overlay unavailable";
+  els.winner.classList.remove("hidden");
 });

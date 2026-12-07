@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=43" />
+  <link rel="stylesheet" href="/styles.css?v=44" />
 </head>
 <body class="dashboard-body access-body profile-body">
   <canvas class="network-canvas access-network" data-theme="dashboard"></canvas>
@@ -16,54 +16,54 @@
       <div class="profile-head">
         <a class="profile-brand" href="/dashboard"><img src="/giftgavel-hammer.png" alt="GiftGavel" /></a>
         <div>
-          <div class="access-kicker">ACCOUNT</div>
-          <h1 id="profileUsername">GIFTGAVEL</h1>
+          <div class="access-kicker">Account</div>
+          <h1 id="profileUsername">Giftgavel</h1>
         </div>
       </div>
 
       <div class="profile-status-card">
         <div>
-          <span>LICENSE</span>
-          <strong id="profileLicenseStatus">CHECKING…</strong>
+          <span>License</span>
+          <strong id="profileLicenseStatus">Checking…</strong>
         </div>
         <div>
-          <span>PLAN</span>
+          <span>Plan</span>
           <strong id="profileLicensePlan">—</strong>
         </div>
         <div>
-          <span>KEY</span>
+          <span>Key</span>
           <strong id="profileLicenseKey">—</strong>
         </div>
       </div>
 
       <form id="profilePasswordForm" class="profile-form">
-        <label>CHANGE PASSWORD</label>
+        <label>Change Password</label>
         <input id="profileCurrentPassword" type="password" maxlength="128" placeholder="Current password" autocomplete="current-password" required />
         <div class="profile-inline-form">
           <input id="profileNewPassword" type="password" minlength="8" maxlength="128" placeholder="New password" autocomplete="new-password" required />
-          <button class="btn secondary" type="submit">UPDATE</button>
+          <button class="btn secondary" type="submit">Update</button>
         </div>
       </form>
 
       <section class="profile-security-card">
         <div class="profile-security-copy">
-          <span>OVERLAY SECURITY</span>
-          <strong>ROTATE LIVE STUDIO LINKS</strong>
+          <span>Overlay Security</span>
+          <strong>Rotate Live Studio Links</strong>
           <p>If an Auction or Roulette overlay URL is ever shared, rotate it here. Your old browser-source links stop working immediately.</p>
         </div>
         <form id="profileOverlayRotateForm" class="profile-overlay-rotate-form">
           <input id="profileOverlayPassword" type="password" maxlength="128" placeholder="Current password" autocomplete="current-password" required />
-          <button class="btn secondary" type="submit">ROTATE LINKS</button>
+          <button class="btn secondary" type="submit">Rotate Links</button>
         </form>
       </section>
 
       <div id="profileMessage" class="license-message hidden"></div>
 
       <div class="profile-actions">
-        <a class="btn primary" id="profileDashboardBtn" href="/dashboard">OPEN DASHBOARD</a>
-        <a class="btn secondary" href="/license?manage=1">LICENSE</a>
-        <a class="btn secondary" href="/api/account-export">EXPORT DATA</a>
-        <a class="btn secondary" href="/lock">SIGN OUT</a>
+        <a class="btn primary" id="profileDashboardBtn" href="/dashboard">Open Dashboard</a>
+        <a class="btn secondary" href="/license?manage=1">License</a>
+        <a class="btn secondary" href="/api/account-export">Export Data</a>
+        <a class="btn secondary" href="/lock">Sign Out</a>
       </div>
     </section>
   </main>
