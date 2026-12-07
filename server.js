@@ -384,7 +384,7 @@ function defaultStats() {
 
 function defaultSettings() {
   return {
-    title: "LIVE AUCTION",
+    title: "Live Auction",
     durationSec: 60,
     minGiftCoins: 0,
     snipeSec: 25,
@@ -1039,7 +1039,7 @@ function defaultAuctionState(settings = {}) {
       cooldownUntil: 0
     },
     auction: {
-      title: cleanText(merged.title, 40) || "LIVE AUCTION",
+      title: cleanText(merged.title, 40) || "Live Auction",
       durationSec: safeInt(merged.durationSec, 60, 5, 86400),
       minGiftCoins: safeInt(merged.minGiftCoins, 0, 0, 10000000),
       snipeSec: safeInt(merged.snipeSec, 25, 0, 600),
@@ -1880,7 +1880,7 @@ function recordGiftEvent(account, runtime, data) {
 function applySettings(account, runtime, input = {}) {
   if (runtime.state.auction.running) return;
   const next = {
-    title: cleanText(input.title ?? runtime.state.auction.title, 40) || "LIVE AUCTION",
+    title: cleanText(input.title ?? runtime.state.auction.title, 40) || "Live Auction",
     durationSec: safeInt(input.durationSec, runtime.state.auction.durationSec, 5, 86400),
     minGiftCoins: safeInt(input.minGiftCoins, runtime.state.auction.minGiftCoins, 0, 10000000),
     snipeSec: safeInt(input.snipeSec, runtime.state.auction.snipeSec, 0, 600),

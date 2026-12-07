@@ -325,7 +325,7 @@ function renderOverview(overview = {}) {
   ui.statCurrentGifts.textContent = integer(overview.currentLiveGifts);
   ui.statCoinsPerMinute.textContent = (Number(overview.coinsPerMinute) || 0).toFixed(1);
   ui.statTotalGifts.textContent = integer(overview.totalRealGifts);
-  ui.statTrackedLives.textContent = `${integer(overview.trackedLives)} tracked LIVEs`;
+  ui.statTrackedLives.textContent = `${integer(overview.trackedLives)} tracked lives`;
   ui.statBestLiveCoins.textContent = integer(overview.bestLiveCoins);
   ui.statBestPeak.textContent = integer(overview.bestPeakViewers);
   ui.statLiveDuration.textContent = formatDuration(overview.currentDurationMs);
@@ -395,7 +395,7 @@ function renderRouletteProfile(profile) {
   if (ui.rouletteFollowers) {
     const followers = Number(profile.followerCount);
     ui.rouletteFollowers.textContent = Number.isFinite(followers)
-      ? `${compactNumber(followers)} followers${profile.verified ? " · VERIFIED" : ""}`
+      ? `${compactNumber(followers)} followers${profile.verified ? " · Verified" : ""}`
       : "";
   }
   if (ui.rouletteAvatar) {
@@ -421,13 +421,13 @@ function renderRouletteForceWin(roulette = {}) {
 
   if (ui.rouletteForceWinBtn) {
     ui.rouletteForceWinBtn.classList.toggle("active", selectedIsForced);
-    setButtonLabel(ui.rouletteForceWinBtn, selectedIsForced ? "FORCE WIN: ON" : "Force Win");
+    setButtonLabel(ui.rouletteForceWinBtn, selectedIsForced ? "Force Win: On" : "Force Win");
   }
   if (ui.rouletteForceWinNote) {
     if (selectedIsForced) {
       ui.rouletteForceWinNote.textContent = "Protected Until Final";
     } else if (forced?.uniqueId) {
-      ui.rouletteForceWinNote.textContent = `PROTECTING @${forced.uniqueId}`;
+      ui.rouletteForceWinNote.textContent = `Protecting @${forced.uniqueId}`;
     } else {
       ui.rouletteForceWinNote.textContent = "";
     }
@@ -490,7 +490,7 @@ function renderManualProfile(profile) {
   ui.manualProfileResult.classList.remove("empty-profile");
   ui.manualNickname.textContent = profile.nickname || profile.uniqueId;
   ui.manualHandle.textContent = `@${profile.uniqueId}`;
-  ui.manualFollowers.textContent = `${compactNumber(profile.followerCount || 0)} followers${profile.verified ? " · VERIFIED" : ""}`;
+  ui.manualFollowers.textContent = `${compactNumber(profile.followerCount || 0)} followers${profile.verified ? " · Verified" : ""}`;
   ui.manualAvatar.replaceChildren();
   if (profile.avatar) {
     const img = document.createElement("img");

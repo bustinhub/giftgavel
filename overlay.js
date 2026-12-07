@@ -132,7 +132,7 @@ function winnerMessage(state, top) {
 socket.on("state", state => {
   const a = state.auction;
   const top = state.participants[0] || null;
-  els.title.textContent = a.title || "Live Auction";
+  els.title.textContent = !a.title || a.title === "LIVE AUCTION" ? "Live Auction" : a.title;
 
   els.vouches.querySelector("strong").textContent = `${Number(a.vouchesCount || 0).toLocaleString()} Vouches`;
   els.vouches.classList.toggle("hidden", !a.vouchesEnabled);
